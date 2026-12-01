@@ -1,0 +1,28 @@
+onboarding = false
+[keys]
+prefix = "ctrl+a"
+
+# Split panes
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+
+# Navigate panes
+focus_pane_left = "ctrl+h"
+focus_pane_down = "ctrl+j"
+focus_pane_up = "ctrl+k"
+focus_pane_right = "ctrl+l"
+
+# Resize panes
+resize_pane_left = "prefix+h"
+resize_pane_down = "prefix+j"
+resize_pane_up = "prefix+k"
+resize_pane_right = "prefix+l"
+
+# Toggle pane zoom
+zoom = "prefix+m"
+
+# Resize mode
+resize_mode = "prefix+shift+r"
+
+# Reload configuration
+reload_config = "prefix+r"
