@@ -26,3 +26,24 @@ resize_mode = "prefix+shift+r"
 
 # Reload configuration
 reload_config = "prefix+r"
+
+# Plannotator - review documents
+[[keys.command]]
+key = "prefix+o"
+type = "plugin_action"
+command = "annotate.open"
+description = "Review Markdown documents"
+
+# Plannotator - review agent response
+[[keys.command]]
+key = "prefix+shift+o"
+type = "plugin_action"
+command = "annotate.last"
+description = "Review agent's last reply"
+
+# Plannotator - annotate terminal text
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "annotate.capture"
+description = "Annotate terminal text"
