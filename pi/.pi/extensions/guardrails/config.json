@@ -1,0 +1,27 @@
+{
+  "protectedPaths": {
+    "read": [
+      ".env",
+      "auth.json"
+    ],
+    "write": [
+      ".env",
+      "auth.json",
+      ".git/",
+      "node_modules/"
+    ],
+    "edit": [
+      ".env",
+      "auth.json",
+      ".git/",
+      "node_modules/"
+    ]
+  },
+  "requireConfirmation": {
+    "bash": [
+      "sudo",
+      "rm",
+      "git clean"
+    ]
+  }
+}
