@@ -11,7 +11,7 @@ Use one root per repository:
 <repo>/
   .git       # gitdir: ./.bare
   .bare/     # shared repository and object store
-  planning/  # optional local tasks, specs, and PRDs; not a checkout
+  .planning/ # optional local tasks, specs, and PRDs; not a checkout
   main/      # linked worktree
   <topic>/   # linked worktree
 ```

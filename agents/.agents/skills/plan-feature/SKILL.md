@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Define requirements, research the code, design if needed, and write a task list. This skill does not implement or review code changes. Use [`engineer-task`](../engineer-task/SKILL.md) for that in the feature worktree.
 
-Plan from the canonical repository root, the directory that contains `.bare/`. Keep local planning artifacts in `<repo>/planning/`, outside `.bare/` and all linked worktrees. Paths beginning with `planning/` in this skill are relative to that root, even when the session is running in a worktree. Use `git rev-parse --path-format=absolute --git-common-dir` from the root or a linked worktree to locate `.bare/`; its parent is `<repo>`. If the layout cannot be verified, ask where to keep the planning artifacts. Do not copy them into a checkout or commit them by default.
+Plan from the canonical repository root, the directory that contains `.bare/`. Keep local planning artifacts in `<repo>/.planning/`, outside `.bare/` and all linked worktrees. Paths beginning with `.planning/` in this skill are relative to that root, even when the session is running in a worktree. Use `git rev-parse --path-format=absolute --git-common-dir` from the root or a linked worktree to locate `.bare/`; its parent is `<repo>`. If the layout cannot be verified, ask where to keep the planning artifacts. Do not copy them into a checkout or commit them by default.
 
 Select one phase from the explicit request. Ask if the phase or target is unclear. Read only that phase's reference, relative to this skill, and only the project artifacts needed for it.
 

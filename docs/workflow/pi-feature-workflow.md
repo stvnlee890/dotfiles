@@ -6,18 +6,18 @@
 <repo>/
   .git                               # points to .bare/
   .bare/                             # shared Git metadata
-  planning/tasks/audit-log.json      # canonical task and slice status
+  .planning/tasks/audit-log.json     # canonical task and slice status
   main/                              # default-branch checkout
   audit-log/                         # feature checkout
-    .scratch/task-ref                # contains planning/tasks/audit-log.json
+    .scratch/task-ref                # contains .planning/tasks/audit-log.json
     .scratch/handoff.md              # optional fresh-session snapshot
 ```
 
-Planning files stay local, outside the checkouts. Add PRDs or specs under `planning/` when useful. These files don't travel with a branch or come back when you clone the repo.
+Planning files stay local, outside the checkouts. Add PRDs or specs under `.planning/` when useful. These files don't travel with a branch or come back when you clone the repo.
 
 ## Start a feature or bug
 
-1. **Plan at the root.** Open Pi in `<repo>/` and use `/skill:plan-feature` to discuss the change and write or revise `planning/tasks/<feature>.json`. For a small bug, the task list can be enough.
+1. **Plan at the root.** Open Pi in `<repo>/` and use `/skill:plan-feature` to discuss the change and write or revise `.planning/tasks/<feature>.json`. For a small bug, the task list can be enough.
 2. **Start the named task.** Ask the planner to start it, for example, `/skill:plan-feature start audit-log`. It reuses the task branch's checkout or runs `new-worktree.sh` to create one beneath `<repo>/`. It writes an ignored `.scratch/task-ref` in that checkout, pointing to the canonical task without copying it. If the pointer isn't ignored yet, the planner stops and asks before adding a local ignore rule. Creating the checkout doesn't authorize code edits.
 3. **Implement in the feature worktree.** Open a terminal pane in the checkout and run `pi`. Creating a worktree doesn't move your planning session there. Run `/skill:engineer-task implement S01` when you're ready to authorize that slice. The skill reads `.scratch/task-ref` to find the task, so you only supply the slice ID.
 4. **Review and decide what's next.** The implementation agent tests the slice, updates its verification status in the canonical task, and stops for human review. Use `/skill:engineer-task review S01` for review without edits. A passing check isn't acceptance, and the next slice doesn't start automatically.

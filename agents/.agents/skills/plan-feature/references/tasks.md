@@ -4,7 +4,7 @@ Translate approved requirements into concrete, ordered work. If there is an appr
 
 ## Build the task list
 
-- Read the approved requirements and spec, if any, and inspect the relevant code in `main/` or the intended checkout. Create or update one local JSON task list per feature or bug at `<repo>/planning/tasks/<feature>.json` (for example, `<repo>/planning/tasks/audit-log.json`). This file is outside the worktrees and is the single source of slice status. Preserve stable slice IDs and carry forward status only when its verification is still valid.
+- Read the approved requirements and spec, if any, and inspect the relevant code in `main/` or the intended checkout. Create or update one local JSON task list per feature or bug at `<repo>/.planning/tasks/<feature>.json` (for example, `<repo>/.planning/tasks/audit-log.json`). This file is outside the worktrees and is the single source of slice status. Preserve stable slice IDs and carry forward status only when its verification is still valid.
 - When there is a spec, set `spec` to its path relative to the canonical repository root, without `..` or a symlink that resolves outside that root. For a small change without a spec, omit `spec` and record the approved requirements and constraints in the task list.
 - Break the work into small, independently reviewable slices in dependency order in the `slices` array. Each slice has one verifiable outcome and may contain several concrete, ordered `steps`. Use `dependsOn` for IDs of earlier slices, `acceptanceCriteria` for observable results, and `verification` for required checks. When using GitHub issues, link each issue to its spec and slice ID, and record dependencies there so blocked work is visible.
 - Start new slices as `pending`. Set `status` to `verified` only when the required checks pass, and to `accepted` only after the human accepts the diff. Keep approval separate from status: a plan-only request does not authorize code edits.
@@ -13,7 +13,7 @@ Translate approved requirements into concrete, ordered work. If there is an appr
 ```json
 {
   "feature": "audit-log",
-  "spec": "planning/specs/audit-log.md",
+  "spec": ".planning/specs/audit-log.md",
   "slices": [
     {
       "id": "S01",
@@ -56,5 +56,5 @@ Translate approved requirements into concrete, ordered work. If there is an appr
 
 1. Read the named canonical task list and confirm that at least one slice is ready. Confirm the branch and directory name if unclear. Default to one worktree per feature or bug; keep dependent slices together. If a prerequisite lives in another branch, wait for it to land and use an updated base that contains it.
 2. Reuse the checkout of the intended branch if it exists. Otherwise, run [`new-worktree.sh`](../../worktrees/scripts/new-worktree.sh) with `<local-dir> <branch> [base]` from the canonical repository root or a linked worktree. Follow the [worktrees skill](../../worktrees/SKILL.md) to verify the checkout.
-3. At the feature worktree root, create `.scratch/task-ref` containing exactly one line: the canonical task path relative to `<repo>`, for example `planning/tasks/audit-log.json`. Verify the target exists under `<repo>/planning/tasks/`. Before writing, verify the pointer is ignored (`git check-ignore -- .scratch/task-ref`) and not tracked (`git ls-files -- .scratch/task-ref` returns no paths), running both checks from the feature checkout. If it is not ignored, ask before adding a local ignore rule; do not edit the project's tracked `.gitignore` for this. Do not write through symlinks. Reuse an identical pointer and stop rather than overwrite a conflicting one. Do not copy the task or generate an `AGENTS.md`.
+3. At the feature worktree root, create `.scratch/task-ref` containing exactly one line: the canonical task path relative to `<repo>`, for example `.planning/tasks/audit-log.json`. Verify the target exists under `<repo>/.planning/tasks/`. Before writing, verify the pointer is ignored (`git check-ignore -- .scratch/task-ref`) and not tracked (`git ls-files -- .scratch/task-ref` returns no paths), running both checks from the feature checkout. If it is not ignored, ask before adding a local ignore rule; do not edit the project's tracked `.gitignore` for this. Do not write through symlinks. Reuse an identical pointer and stop rather than overwrite a conflicting one. Do not copy the task or generate an `AGENTS.md`.
 4. Report the checkout and tell the human to open Pi there and run `/skill:engineer-task implement <slice-id>` when ready to authorize a slice. If only reviewing a diff, use `/skill:engineer-task review <slice-id>`. Do not start the session yourself. Checkout setup is not authorization to edit code.

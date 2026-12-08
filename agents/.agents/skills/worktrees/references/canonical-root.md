@@ -34,7 +34,7 @@ git config --get worktree.useRelativePaths
 git worktree list --verbose
 ```
 
-A canonical root resolves to a bare repository, fetches remote branches into `refs/remotes/origin/*`, keeps reflogs, uses relative worktree paths, and lists every live checkout beneath the root. An optional `<repo>/planning/` directory is a sibling of `.bare/` and the checkouts. Its contents are not tracked by this repository and will not be restored by cloning it.
+A canonical root resolves to a bare repository, fetches remote branches into `refs/remotes/origin/*`, keeps reflogs, uses relative worktree paths, and lists every live checkout beneath the root. An optional `<repo>/.planning/` directory is a sibling of `.bare/` and the checkouts. Its contents are not tracked by this repository and will not be restored by cloning it.
 
 ## Stale registrations
 

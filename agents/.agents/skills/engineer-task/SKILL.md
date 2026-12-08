@@ -11,7 +11,7 @@ Use `/skill:engineer-task implement <slice-id>` or `/skill:engineer-task review 
 ## Find the task
 
 1. Verify that the session is in a linked worktree with `git rev-parse --show-toplevel` and `git rev-parse --path-format=absolute --git-common-dir`. The common directory must be `<repo>/.bare/`, and the checkout root must be a direct child of `<repo>`. Follow applicable `AGENTS.md` files and work from the checkout root.
-2. Read `.scratch/task-ref` at the checkout root. It must contain one line like `planning/tasks/audit-log.json`. Resolve it relative to `<repo>` and verify it points to a JSON file inside `<repo>/planning/tasks/`. Reject absolute paths, `..` components, or symlinks that escape that directory. If the pointer is missing, invalid, or stale, stop and ask the human to prepare the checkout with `plan-feature`; don't guess from the branch name.
+2. Read `.scratch/task-ref` at the checkout root. It must contain one line like `.planning/tasks/audit-log.json`. Resolve it relative to `<repo>` and verify it points to a JSON file inside `<repo>/.planning/tasks/`. Reject absolute paths, `..` components, or symlinks that escape that directory. If the pointer is missing, invalid, or stale, stop and ask the human to prepare the checkout with `plan-feature`; don't guess from the branch name.
 3. Read the selected slice and its requirements. If the task has a `spec` path, resolve it from `<repo>` and keep it within that root. The pointer supplies context, not approval or authorization.
 
 ## Implement or review one slice
